@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Everly – Cleaner, greener together.</title>
+<meta name="claude:search" content="Demo website for Everly, an environmental startup where volunteers collect plastic waste that is recycled into planting kits and eco-friendly bags. Browse products, use a demo cart, fill in a volunteer form and see sample impact stats. Green, cream and mint nature-themed landing page, like a sustainable-brand shop.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--forest:#1f4d36;--mint:#cfe9d8;--leaf:#3f8f5e;--cream:#f7f1e3;--sand:#eadfc6;--white:#fff;--ink:#1b2a22;--bg:#fbf8f0;--card:#fff;--muted:#55665b;--line:#e3dac3;
+--serif:"Fraunces",Georgia,serif;--sans:"Nunito Sans",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--forest:#8fd0a8;--mint:#1f3a2b;--leaf:#5fbf86;--cream:#16241c;--sand:#223329;--ink:#eaf3ec;--bg:#101a14;--card:#1a2a21;--muted:#a3b8aa;--line:#2c4034;color-scheme:dark}}
+html{scroll-behavior:smooth;scroll-padding-top:80px;height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font:17px/1.65 var(--sans);color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0 0 .5em;color:var(--forest)}
+h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+p{margin:0 0 1em;max-width:62ch}
+section{padding:88px 6vw}
+.wrap{max-width:1100px;margin:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:14px 26px;font:700 1rem var(--sans);cursor:pointer;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--leaf);color:#fff}.btn.p:hover{background:#2f7a4c}
+.btn.s{background:var(--cream);color:#1f4d36}
+.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffffaa}
+header{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:10px 6vw;max-width:1300px;margin:auto}
+.logo{display:flex;align-items:center;gap:8px;font:700 1.7rem var(--serif);color:var(--forest);text-decoration:none}
+.links{display:flex;gap:22px;align-items:center}
+.links a{text-decoration:none;font-weight:600;color:var(--ink)}
+.links a:hover{color:var(--leaf)}
+.cartbtn{position:relative;background:var(--forest);color:var(--bg)!important;border-radius:999px;padding:8px 16px}
+#cnt{background:#e8b04a;color:#2b2208;border-radius:99px;font-size:.75rem;padding:1px 7px;margin-left:4px}
+#burger{display:none;background:none;border:0;font-size:1.8rem;color:var(--forest);cursor:pointer}
+.hero{min-height:100vh;display:grid;align-items:center;padding-top:110px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(#cfe9d8,#eaf6e9 45%,#2e6b4a 45%)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,#10301fd9 0%,#10301fa6 38%,#10301f00 72%)}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{color:#fff;font-size:clamp(2.6rem,7vw,5rem);max-width:12ch;animation:rise .9s both}
+.hero p{font-size:1.2rem;color:#eaf5ec}
+.hero .logo{color:#fff;margin-bottom:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:34px}
+.step{background:var(--card);border-radius:28px;padding:28px;border:1px solid var(--line)}
+.step svg{width:84px;height:84px;margin-bottom:10px}
+.step h3{font-size:1.5rem}
+.band{background:var(--mint)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center}
+.vals{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.vals span{background:var(--cream);border-radius:99px;padding:6px 16px;font-weight:700;color:var(--forest)}
+.mv{display:grid;gap:14px}.mv div{background:var(--card);border-radius:22px;padding:18px 22px}
+.mv b{font-family:var(--serif);color:var(--forest);font-size:1.15rem}
+.art{border-radius:36px;overflow:hidden;background:var(--sand);aspect-ratio:4/3}.art svg{width:100%;height:100%;display:block}
+form{background:var(--card);border-radius:28px;padding:28px;border:1px solid var(--line);display:grid;gap:14px}
+label{font-weight:700;font-size:.95rem;display:grid;gap:5px}
+input,select,textarea{font:inherit;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.err{color:#b3402c;font-size:.85rem;font-weight:600;min-height:0}
+@media(prefers-color-scheme:dark){.err{color:#ff9d88}}
+.ok{display:none;background:var(--mint);border-radius:20px;padding:20px;font-weight:700;color:var(--forest)}
+.acts{list-style:none;padding:0;display:grid;gap:12px}
+.acts li{background:var(--card);border-radius:18px;padding:14px 18px;border-left:6px solid var(--leaf)}
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:30px}
+.prod{background:var(--card);border-radius:32px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:box-shadow .25s}
+.prod:hover{box-shadow:0 14px 34px #1f4d3622}
+.prod .art{border-radius:0;aspect-ratio:16/10}
+.prod .body{padding:24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod ul{margin:4px 0 8px;padding-left:20px;color:var(--muted)}
+.price{font:700 1.6rem var(--serif);color:var(--forest)}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;margin-top:30px}
+.stat{background:var(--card);border-radius:28px;padding:26px;text-align:center}
+.stat b{display:block;font:700 2.8rem var(--serif);color:var(--forest)}
+.note{background:#fff3cf;color:#5a4508;border-radius:14px;padding:10px 16px;font-size:.9rem;display:inline-block;margin-top:14px}
+.social{display:flex;gap:12px;margin-top:12px}.social span{width:44px;height:44px;border-radius:50%;background:var(--forest);color:var(--bg);display:grid;place-items:center;font-weight:800;text-decoration:none}
+footer{background:var(--forest);color:#eaf5ec;text-align:center;padding:48px 6vw}
+footer b{font:700 1.4rem var(--serif);display:block;margin-bottom:6px}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:40;transform:translateX(105%);transition:transform .35s,visibility .35s;visibility:hidden;padding:22px;padding-top:calc(22px + env(safe-area-inset-top,0px));overflow:auto;box-shadow:-10px 0 40px #0004;display:flex;flex-direction:column;gap:12px}
+#drawer.open{transform:none;visibility:visible}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px;background:var(--card);border-radius:18px;padding:14px}
+.q{display:flex;align-items:center;gap:8px}.q button{width:30px;height:30px;border-radius:50%;border:0;background:var(--mint);color:var(--forest);font-weight:800;cursor:pointer}
+.x{align-self:flex-end;background:none;border:0;font-size:1.6rem;color:var(--forest);cursor:pointer}
+.navr{display:flex;align-items:center;gap:14px}.cartbtn{border:0;font:700 1rem var(--sans);cursor:pointer}.rm{justify-self:end;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}.err:empty{display:none}#scrim{position:fixed;inset:0;background:#0006;z-index:35;display:none}#scrim.on{display:block}
+@media(max-width:860px){.hero .shade{background:linear-gradient(180deg,#10301fe6 0%,#10301fc0 55%,#10301f40 100%)}#burger{display:block}.links{position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:18px;gap:14px;display:none;border-bottom:1px solid var(--line)}.links.show{display:flex}section{padding:64px 6vw}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="leaf" viewBox="0 0 40 40"><path d="M6 34C6 16 16 6 34 5c1 18-8 28-24 29" fill="#3f8f5e"/><path d="M8 33C14 22 21 15 30 10" stroke="#cfe9d8" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<header><nav>
+<a class="logo" href="#home" aria-label="Everly home"><svg width="34" height="34"><use href="#leaf"/></svg>Everly</a>
+<div class="navr"><div class="links" id="links">
+<a href="#home">Home</a><a href="#how">How it works</a><a href="#story">About Us</a><a href="#volunteer">Volunteer</a><a href="#shop">Products</a><a href="#impact">Impact</a><a href="#contact">Contact</a>
+</div><button class="cartbtn" id="openCart" type="button">Cart<span id="cnt">0</span></button><button id="burger" aria-label="Open menu" aria-expanded="false">☰</button></div></nav></header>
+
+<main>
+<section class="hero" id="home">
+<svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="930" cy="170" r="70" fill="#f6dc8b"/>
+<path d="M0 420Q250 330 520 410T1200 380V700H0Z" fill="#6fb98a"/>
+<path d="M0 500Q300 420 620 490T1200 470V700H0Z" fill="#3f8f5e"/>
+<g fill="#1f4d36"><rect x="880" y="330" width="14" height="110"/><circle cx="887" cy="320" r="62" fill="#2e6b4a"/><rect x="1040" y="360" width="12" height="90"/><circle cx="1046" cy="350" r="48" fill="#3f8f5e"/></g>
+<g transform="translate(270 -30)"><circle cx="690" cy="440" r="17" fill="#e8b98a"/><path d="M672 462h36l8 90h-52z" fill="#e8b04a"/><circle cx="800" cy="470" r="15" fill="#c98f63"/><path d="M784 490h32l7 78h-46z" fill="#fff"/><path d="M830 520q30-4 28 28l-6 24h-26z" fill="#2e6b4a" opacity=".9"/>
+<g fill="#cfe9d8" stroke="#fff" stroke-width="2"><rect x="740" y="560" width="14" height="30" rx="5"/><rect x="900" y="590" width="14" height="30" rx="5"/><rect x="620" y="600" width="14" height="30" rx="5"/></g></g>
+</svg>
+<div class="shade"></div>
+<div class="wrap">
+<div class="logo"><svg width="44" height="44"><use href="#leaf"/></svg>Everly</div>
+<h1>Cleaner, greener together.</h1>
+<p>Small actions can make a big difference. At Everly, we collect plastic waste, recycle it, and turn it into something beautiful. Join us in creating a cleaner, greener future!</p>
+<div class="cta"><a class="btn p" href="#volunteer">Join as a Volunteer</a><a class="btn s" href="#shop">Explore Our Products</a><a class="btn o" href="#how">Learn More</a></div>
+</div>
+</section>
+
+<section id="how"><div class="wrap">
+<h2>How Everly Works</h2>
+<p>Everly doesn’t just collect plastic. We give it a new life and turn waste into growth.</p>
+<div class="steps">
+<div class="step"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="#cfe9d8"/><rect x="34" y="20" width="16" height="44" rx="6" fill="#fff" stroke="#3f8f5e" stroke-width="3"/><rect x="38" y="14" width="8" height="8" rx="2" fill="#3f8f5e"/></svg><h3>Collect</h3><p>Volunteers collect plastic waste from streets, parks, and beaches.</p></div>
+<div class="step"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="#cfe9d8"/><path d="M42 20l12 20h-24zM60 52l-12 0 6 12zM24 52l12 0-6 12z" fill="none" stroke="#3f8f5e" stroke-width="5" stroke-linejoin="round"/></svg><h3>Recycle</h3><p>Collected plastic is sent for recycling and becomes useful materials.</p></div>
+<div class="step"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="#cfe9d8"/><path d="M42 66V40" stroke="#3f8f5e" stroke-width="5" stroke-linecap="round"/><path d="M42 44C28 44 24 34 24 26c12 0 18 6 18 18zM42 40c0-12 8-18 18-18 0 10-6 18-18 18z" fill="#3f8f5e"/></svg><h3>Grow</h3><p>Recycled materials become planting packages that make growing easy.</p></div>
+</div></div></section>
+
+<section id="story" class="band"><div class="wrap cols">
+<div><h2>Our Story</h2>
+<p>Everly began with a simple idea: people care about the planet, and they do more when they do it together. We connect volunteers, give plastic a second life, and make planting easier and more fun.</p>
+<div class="mv"><div><b>Our mission</b><br>Reduce plastic waste and encourage planting.</div><div><b>Our vision</b><br>A cleaner planet with more green spaces.</div></div>
+<h3 style="margin-top:22px;font-size:1.2rem">Our values</h3>
+<div class="vals"><span>Teamwork</span><span>Responsibility</span><span>Creativity</span><span>Sustainability</span></div></div>
+<div class="art"><svg viewBox="0 0 400 300" role="img" aria-label="Illustration of a seedling growing from a recycled bottle"><rect width="400" height="300" fill="#eadfc6"/><circle cx="310" cy="70" r="36" fill="#f6dc8b"/><path d="M0 230Q120 190 220 225T400 210V300H0Z" fill="#6fb98a"/><rect x="150" y="150" width="100" height="110" rx="26" fill="#e9f6f1" stroke="#3f8f5e" stroke-width="4"/><rect x="178" y="128" width="44" height="26" rx="8" fill="#cfe9d8" stroke="#3f8f5e" stroke-width="4"/><rect x="156" y="205" width="88" height="50" rx="20" fill="#7a5a3a"/><path d="M200 205V120" stroke="#2e6b4a" stroke-width="6" stroke-linecap="round"/><path d="M200 150c-28 0-40-16-40-34 28 0 40 12 40 34zM200 130c0-26 16-40 40-40 0 24-14 40-40 40z" fill="#3f8f5e"/></svg></div>
+</div></section>
+
+<section id="volunteer"><div class="wrap cols" style="align-items:start">
+<div><h2>Become a Volunteer</h2>
+<p>Give a few hours, meet great people, and help turn waste into growth. Here’s how you can help:</p>
+<ul class="acts"><li>Collecting plastic waste</li><li>Participating in clean-up campaigns</li><li>Helping with recycling activities</li><li>Spreading environmental awareness</li></ul>
+<span class="note">Demo prototype: submissions are checked in your browser only and are not sent or saved anywhere.</span></div>
+<form id="vform" novalidate>
+<label>Full name<input name="name" autocomplete="name"><span class="err"></span></label>
+<label>Email address<input name="email" type="email" autocomplete="email"><span class="err"></span></label>
+<label>Phone number<input name="phone" type="tel" autocomplete="tel"><span class="err"></span></label>
+<label>City or area<input name="city"><span class="err"></span></label>
+<label>Preferred volunteering activity<select name="act"><option value="">Choose one…</option><option>Collecting plastic waste</option><option>Clean-up campaigns</option><option>Recycling activities</option><option>Spreading awareness</option></select><span class="err"></span></label>
+<label>Why would you like to join Everly?<textarea name="msg" rows="3"></textarea><span class="err"></span></label>
+<button class="btn p" type="submit">Join Our Green Team!</button><small style="color:var(--muted)">Demo only: your details are not sent or saved.</small>
+<div class="ok" id="vok" role="status"></div>
+</form></div></section>
+
+<section id="shop" class="band"><div class="wrap">
+<h2>Our Products</h2>
+<p>Every purchase helps fund clean-ups and gives plastic a new life.</p>
+<span class="note">Prices are editable placeholders. Checkout is a demo: no payment is taken.</span>
+<div class="prods" id="prods"></div>
+</div></section>
+
+<section id="impact"><div class="wrap">
+<h2>Together, We Make a Difference!</h2>
+<span class="note">Sample figures for demonstration only. They are not real achievements and can be edited later.</span>
+<div class="stats" id="stats"></div>
+</div></section>
+
+<section id="contact" class="band"><div class="wrap cols" style="align-items:start">
+<div><h2>Contact Us</h2>
+<p>Have a question, an idea, or want to partner with us? We’d love to hear from you.</p>
+<p><b>Email:</b> hello@everly.example (placeholder)</p>
+<div class="social"><span role="img" aria-label="Instagram (placeholder)">Ig</span><span role="img" aria-label="Facebook (placeholder)">Fb</span><span role="img" aria-label="X (placeholder)">X</span><span role="img" aria-label="LinkedIn (placeholder)">In</span></div><p><small>Social icons are placeholders until Everly has real profiles.</small></p></div>
+<form id="cform" novalidate>
+<label>Your name<input name="name"><span class="err"></span></label>
+<label>Email address<input name="email" type="email"><span class="err"></span></label>
+<label>Message<textarea name="msg" rows="4"></textarea><span class="err"></span></label>
+<button class="btn p" type="submit">Send message</button><small style="color:var(--muted)">Demo only: your message is not sent.</small>
+<div class="ok" id="cok" role="status"></div>
+</form></div></section>
+</main>
+
+<footer><b>Everly</b>Cleaner, greener together.<br><small>Demo prototype. Backend needed for real volunteer sign-ups, messages, payments, and live impact data.</small></footer>
+
+<div id="scrim"></div><aside id="drawer" aria-label="Shopping cart"><button class="x" id="closeCart" aria-label="Close cart">×</button><h2 style="font-size:1.8rem">Your cart</h2><div id="items"></div><div class="price" id="total"></div><button class="btn p" id="checkout">Checkout (demo)</button><div class="ok" id="cartok" role="status"></div></aside>
+
+<script>
+// ---- Editable demo data ----
+const PRODUCTS=[
+{id:'kit',name:'Everly Planting Kit',tag:'Grow your green, one seed at a time!',price:19.00,info:'Easy for beginners, with everything in one box.',list:['Seeds','Soil with nutrients','Planting tools','Recycled-plastic planting container'],
+art:'<svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#cfe9d8"/><rect x="120" y="120" width="160" height="100" rx="16" fill="#7a5a3a"/><rect x="110" y="110" width="180" height="26" rx="12" fill="#3f8f5e"/><path d="M200 112V50" stroke="#2e6b4a" stroke-width="6" stroke-linecap="round"/><path d="M200 80c-30 0-42-16-42-34 30 0 42 12 42 34zM200 66c0-26 16-40 40-40 0 24-14 40-40 40z" fill="#3f8f5e"/><rect x="300" y="150" width="56" height="74" rx="8" fill="#f7f1e3" stroke="#1f4d36" stroke-width="3"/><circle cx="328" cy="182" r="9" fill="#3f8f5e"/><rect x="310" y="202" width="36" height="5" rx="2" fill="#1f4d36"/><path d="M62 222l36-58" stroke="#7a5a3a" stroke-width="8" stroke-linecap="round"/><path d="M92 168l18-22 12 14z" fill="#8fa095"/></svg>'},
+{id:'bag',name:'Everly Eco-Friendly Bag',tag:'A greener choice for a brighter tomorrow.',price:12.00,info:'Using a reusable bag again and again replaces many single-use plastic bags, so less plastic ends up on streets and beaches.',list:[],
+art:'<svg viewBox="0 0 400 250"><rect width="400" height="250" fill="#eadfc6"/><path d="M150 100c0-60 100-60 100 0" fill="none" stroke="#1f4d36" stroke-width="8"/><path d="M110 100h180l16 130H94z" fill="#f7f1e3" stroke="#1f4d36" stroke-width="5"/><svg x="170" y="130" width="60" height="60"><use href="#leaf"/></svg><text x="200" y="215" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#1f4d36">Everly</text></svg>'}];
+const STATS=[['Plastic collected (kg)',1250],['Volunteers',320],['Planting kits created',480],['Plants grown',1900]];
+const CURRENCY='$';
+
+const $=s=>document.querySelector(s),money=n=>CURRENCY+n.toFixed(2);
+let cart={};
+const setCart=o=>{$('#drawer').classList.toggle('open',o);$('#scrim').classList.toggle('on',o);(o?$('#closeCart'):$('#openCart')).focus()};
+$('#scrim').onclick=()=>setCart(false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#drawer').classList.contains('open'))setCart(false)});
+
+// Products
+$('#prods').innerHTML=PRODUCTS.map(p=>`<article class="prod"><div class="art">${p.art}</div><div class="body"><h3>${p.name}</h3><em>${p.tag}</em><p>${p.info}</p>${p.list.length?'<ul>'+p.list.map(i=>`<li>${i}</li>`).join('')+'</ul>':''}<div class="foot"><span class="price">${money(p.price)}</span><button class="btn p" data-add="${p.id}">Add to Cart</button></div></div></article>`).join('');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){cart[a.dataset.add]=(cart[a.dataset.add]||0)+1;renderCart();setCart(true)}
+const q=e.target.closest('[data-q]');if(q){const[id,d]=q.dataset.q.split(':');cart[id]+=+d;if(cart[id]<1)delete cart[id];renderCart()}});
+function renderCart(){const ids=Object.keys(cart);let t=0,c=0;
+$('#items').innerHTML=ids.length?ids.map(id=>{const p=PRODUCTS.find(x=>x.id===id),n=cart[id];t+=p.price*n;c+=n;return `<div class="item"><b>${p.name}</b><span>${money(p.price*n)}</span><div class="q"><button data-q="${id}:-1" aria-label="Remove one">−</button>${n}<button data-q="${id}:1" aria-label="Add one">+</button></div><button class="rm" data-q="${id}:-99">Remove</button></div>`}).join(''):'<p>Your cart is empty. Add a planting kit or a bag to begin.</p>';
+$('#total').textContent='Total: '+money(t);$('#cartok').style.display='none';$('#cnt').textContent=c;$('#checkout').style.display=ids.length?'':'none'}
+renderCart();
+$('#openCart').onclick=()=>setCart(true);
+$('#closeCart').onclick=()=>setCart(false);
+$('#checkout').onclick=()=>{const o=$('#cartok');o.style.display='block';o.textContent='This is a demo, so no payment was taken and no order was placed. A real shop needs a payment provider and a backend.'};
+
+// Menu
+$('#burger').onclick=()=>{const s=$('#links').classList.toggle('show');$('#burger').setAttribute('aria-expanded',s)};
+$('#links').addEventListener('click',e=>{if(e.target.tagName==='A'&&!e.target.id)$('#links').classList.remove('show')});
+
+// Stats
+$('#stats').innerHTML=STATS.map(s=>`<div class="stat"><b data-n="${s[1]}">${s[1].toLocaleString()}</b>${s[0]}<br><small>(sample)</small></div>`).join('');
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,t0=performance.now();(function f(t){const k=Math.min((t-t0)/1400,1);el.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)})}),{threshold:.3}).observe($('#stats'));
+
+// Forms
+function wire(id,rules,okId,msg){const f=$(id);f.addEventListener('submit',e=>{e.preventDefault();let good=true;
+for(const[n,r]of Object.entries(rules)){const el=f.elements[n],v=el.value.trim(),er=el.parentElement.querySelector('.err');let m='';
+if(!v)m='Please fill in this field.';else if(r==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))m='Enter a valid email, like name@example.com.';else if(r==='phone'&&!/^[+\d][\d\s()-]{6,}$/.test(v))m='Enter a valid phone number.';
+er.textContent=m;if(m)good=false}
+const ok=$(okId);if(good){ok.style.display='block';ok.textContent=msg(f.elements.name.value.trim());f.reset()}else ok.style.display='none'})}
+wire('#vform',{name:1,email:'email',phone:'phone',city:1,act:1,msg:1},'#vok',n=>`Thank you, ${n}! In the live version, this is where you would join the Everly green team. Demo only: nothing was sent or saved.`);
+wire('#cform',{name:1,email:'email',msg:1},'#cok',n=>`Thanks, ${n}! In the live version, Everly would reply soon. Demo only: nothing was sent.`);
+</script>
+</body>
+</html>
